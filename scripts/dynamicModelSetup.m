@@ -17,4 +17,9 @@ aircraft = struct();
 
 % Mass properties
 aircraft.mass = 10886; % kg, average of empty and MTOW
+aircraft.inertia = zeros(3,3);
 aircraft.inertiaRate = 0;
+
+%% Initial condition information 
+initialCondition = struct();
+initialCondition.hRef = 100;
