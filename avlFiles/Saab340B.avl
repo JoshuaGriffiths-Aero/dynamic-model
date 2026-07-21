@@ -1,0 +1,108 @@
+Saab340B
+0.2 ! Mach
+0 0 0.0 ! iYsym iZsym Zsym
+41.8 2.08 21.24 ! Sref[m^2] Cref[m] Bref[m] reference area, chord, span
+8.45 0.0 0.0 ! Xref Yref Zref moment reference location (arb.)
+#==============================================================
+SURFACE
+Wing
+12 1.0 26 1.0 ! Nchord Cspace Nspan Sspace
+# reflect image wing about y=0 plane
+YDUPLICATE
+ 0.00000
+# twist angle bias for whole surface
+ANGLE
+24
+ 2.00000
+# x,y,z bias for whole surface
+TRANSLATE
+ 7.88000 0.0 0.0
+#---------------section 1-----------------------------------------------
+# Xle Yle Zle chord angle
+SECTION
+ 0 1.12 0.0 2.7 0.000
+AFILE
+SaabAirfoil.dat
+#Cname Cgain Xhinge HingeVec SgnDup
+CONTROL
+flap 1.0 0.802 0.0 1.0 0.0 1.1
+#--------section2---------------------
+SECTION
+ 0.565 7.364 0.675 1.7 0.000
+AFILE
+SaabAirfoil.dat
+CONTROL
+flap 1.0 0.802 0.0 1.0 0.0 1.0
+CONTROL
+aileron 1.0 0.65 0.0 1.0 0.0 -1.0
+#--------section3---------------------
+SECTION
+ 0.830 10.305 0.990 1.210 0.000
+AFILE
+SaabAirfoil.dat
+CONTROL
+aileron 1.0 0.65 0.0 1.0 0.0 -1.0
+#--------section4---------------------
+SECTION
+ 1.109 10.647 1.035 0.91 0.000
+AFILE
+SaabAirfoil.dat
+SURFACE
+H-Stab
+8 1.0 15 1 ! Nchord Cspace
+# reflect image wing about y=0 plane
+YDUPLICATE
+ 0.00000
+# twist angle bias for whole surface
+ANGLE
+ 0.00000
+# x,y,z bias for whole surface
+TRANSLATE
+ 16.54 0.0 1.260000
+SCALE
+1.000 1.0 1.0
+#---------------------section1-----------------------------------------
+# Xle Yle Zle chord angle
+SECTION
+ 0 0.0 0.0 1.990 0
+NACA
+0012
+25
+CONTROL
+elevator 1.0 0.35 0.0 1.0 0.0 1.0
+#--------------section2---------------
+SECTION
+ 0.570 3.150 0.870 1.016 0
+NACA
+0012
+CONTROL
+elevator 1.0 0.35 0.0 1.0 0.0 1.0
+#--------------section3---------------
+SECTION
+ 0.622 3.600 0.935 0.950 0
+NACA
+0012
+SURFACE
+Rudder
+8 1.0 14 -1.1 ! Nchord Cspace
+#
+# x,y,z bias for whole surface
+TRANSLATE
+ 12.06 0.00000 1.80
+#---------------section1-----------------------------------------------
+# Xle Yle Zle chord angle
+SECTION
+ 0.0 0.0 0.0 7.56 0.000
+CONTROL
+rudder 1.0 0.80 0.0 0.0 1.0
+#--------------section2---------------
+SECTION
+ 4.156 0.0 0.606 3.30 0.000
+CONTROL
+rudder 1.0 0.45 0.0 0.0 1.0
+#-------------section3----------------
+SECTION
+ 7.720 0.0 3.370 1.715 0.000
+CONTROL
+rudder 1.0 0.45 0.0 0.0 1.0
+#==============================================================
