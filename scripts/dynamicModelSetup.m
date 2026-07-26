@@ -33,11 +33,15 @@ aeroData.CLalpha = 1;
 aeroData.CLq = 1;
 aeroData.CLdeltaEle = 1;
 
+% CD
+aeroData.CD0 = 1;
+aeroData.k = 1;
+
 % CS
 aeroData.CYbeta = 1;
 aeroData.CYp = 1;
 aeroData.CYr = 1;
-aeroData.CmdeltaRud = 1;
+aeroData.CYdeltaRud = 1;
 
 % Cl 
 aeroData.Clbeta = 1;
