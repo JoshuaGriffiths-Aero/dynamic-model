@@ -3,7 +3,7 @@ clear;
 
 %% Initial Rough Timeseries Gen for bus setup
 
-timeStep = 1/160;
+timeStep = 1/100;
 tEnd = 20;
 
 % Time vector
@@ -28,7 +28,7 @@ rudder(idx) = 0;
 idx = t >= 5 & t < 10;
 throttleSetting(idx) = 0.8;
 elevator(idx) = deg2rad(2);
-aileron(idx) = deg2rad(3);
+aileron(idx) = deg2rad(10);
 rudder(idx) = 0;
 
 % 10-20 s
@@ -36,7 +36,7 @@ idx = t >= 10;
 throttleSetting(idx) = 0.6;
 elevator(idx) = 0;
 aileron(idx) = 0;
-rudder(idx) = deg2rad(-2);
+rudder(idx) = deg2rad(-10);
 
 % Create Timeseries 
 
@@ -68,39 +68,40 @@ aircraft.MAC = 2.45; % m
 
 %% aeroData
 aeroData = struct();
+
 % CL
-aeroData.CL0 = 1;
-aeroData.CLalpha = 1;
-aeroData.CLq = 1;
-aeroData.CLdeltaEle = 1;
+aeroData.CL0 = 0.45;
+aeroData.CLalpha = 5.2;          % per rad
+aeroData.CLq = 7.5;
+aeroData.CLdeltaEle = 0.38;      % per rad
 
 % CD
-aeroData.CD0 = 1;
-aeroData.k = 1;
+aeroData.CD0 = 0.028;
+aeroData.k = 0.045;
 
 % CS
-aeroData.CYbeta = 1;
-aeroData.CYp = 1;
-aeroData.CYr = 1;
-aeroData.CYdeltaRud = 1;
+aeroData.CYbeta = -0.85;
+aeroData.CYp = 0.00;
+aeroData.CYr = 0.20;
+aeroData.CYdeltaRud = 0.17;      % per rad
 
-% Cl 
-aeroData.Clbeta = 1;
-aeroData.Clp = 1;
-aeroData.Clr = 1;
-aeroData.CldeltaAil = 1;
+% Cl
+aeroData.Clbeta = -0.12;
+aeroData.Clp = -0.50;
+aeroData.Clr = 0.25;
+aeroData.CldeltaAil = 0.08;      % per rad
 
 % Cm
-aeroData.Cm0 = 1;
-aeroData.Cmalpha = 1;
-aeroData.Cmq = 1;
-aeroData.CmdeltaEle = 1;
+aeroData.Cm0 = 0.02;
+aeroData.Cmalpha = -1.10;
+aeroData.Cmq = -18.0;
+aeroData.CmdeltaEle = -1.25;     % per rad
 
 % Cn
-aeroData.Cnbeta = 1;
-aeroData.Cnp = 1;
-aeroData.Cnr = 1;
-aeroData.CndeltaRud = 1;
+aeroData.Cnbeta = 0.16;
+aeroData.Cnp = -0.05;
+aeroData.Cnr = -0.20;
+aeroData.CndeltaRud = -0.10;     % per rad
 
 
 
